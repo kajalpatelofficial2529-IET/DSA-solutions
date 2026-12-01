@@ -1,29 +1,26 @@
 class Solution {
-    int reversestr(int x){
-        string s=to_string(x);
-        reverse(s.begin(),s.end());
-        int k=stoi(s);
-        return k;
-    }
 public:
     int findMirrorException(vector<int>& nums) {
-        unordered_map<int ,bool>mp;
-        for(int i=0;i<nums.size();i++){
-            mp[nums[i]]=true;
+        bool present[101] = {false};
+
+        for (int i = 0; i < nums.size(); i++) {
+            present[nums[i]] = true;
         }
-       int ans=-1;
-       for(int i=0;i<nums.size();i++){
-          int m=reversestr(nums[i]);
-          if(mp[m]==true){
-            continue;
-          }
-          else{
-            ans=nums[i];
-            break;
-          }
-       }
 
-       return ans;
+        for (int i = 0; i < nums.size(); i++) {
+            int num = nums[i];
+            int rev = 0;
 
+            while (num > 0) {
+                rev = rev * 10 + num % 10;
+                num = num / 10;
+            }
+
+            if (present[rev] == false) {
+                return nums[i];
+            }
+        }
+
+        return -1;
     }
 };
