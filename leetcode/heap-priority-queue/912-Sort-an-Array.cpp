@@ -1,48 +1,50 @@
 class Solution {
 public:
-    void merge(vector<int>&nums,int l,int mid,int r){
-        vector<int>temp;
-        int i=l;
-        int j=mid+1;
-        int n=nums.size();
-      
-        while(i<=mid && j<=r){
-            if(nums[i]<nums[j]){
-                temp.push_back(nums[i]);
-                i++;
+     void insert(vector<int>&pq,int value){
+        pq.push_back(value);
+        int idx=pq.size()-1;
+        while(idx>0 && pq[(idx-1)/2]>pq[idx]){
+            swap(pq[idx],pq[(idx-1)/2]);
+            idx=(idx-1)/2;
+        }
+     }
+       int popMin(vector<int>& pq) {
+        int minn= pq[0];         
+        pq[0] = pq.back();        
+        pq.pop_back();
+        int i = 0;
+        int n = pq.size();
+        while (true) {
+            int l = 2 * i + 1;
+            int r = 2 * i + 2;
+            int s = i;
+
+            if (l< n && pq[l] < pq[s]) {
+                s= l;
             }
-            else {
-                temp.push_back(nums[j]);
-                j++;
+            if (r < n && pq[r] < pq[s]) {
+                s = r;
             }
-
+            if (s!= i) {
+                swap(pq[i], pq[s]);
+                i= s;
+            } else {
+                break;
+            }
         }
-
-         while (i <= mid) {
-            temp.push_back(nums[i]);
-            i++;
-        }
-
-        while(j<=r){
-            temp.push_back(nums[j]);
-            j++;
-        }
-
-          for (int k = 0; k < temp.size(); k++) {
-            nums[l + k] = temp[k];
-        }
-
-    }
-    void mergesort(vector<int>&nums ,int l,int r){
-       if(l>=r)return;
-        int mid=l+(r-l)/2;
-        mergesort(nums,l,mid);
-        mergesort(nums,mid+1,r);
-        merge(nums,l,mid,r);
-
+        return minn;
     }
     vector<int> sortArray(vector<int>& nums) {
-         mergesort(nums,0,nums.size()-1);
-        return nums;
+        int n=nums.size();
+       vector<int>pq;
+          for(int i=0;i<n;i++){
+           insert(pq,nums[i]);
+        }
+      vector<int>ans;
+        while (!pq.empty()) {
+            ans.push_back(popMin(pq));
+        }
+
+        return ans;
     }
 };
