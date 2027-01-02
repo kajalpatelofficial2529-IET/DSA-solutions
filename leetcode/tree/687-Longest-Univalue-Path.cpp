@@ -12,22 +12,27 @@
 class Solution {
 public:
     int best=0;
-   int d(TreeNode*root,int value){
+   int d(TreeNode*root){
       if(root==NULL){
         return 0;
       }
-     int a=d(root->left,root->val);
-      int b=d(root->right,root->val);
-      int ans=a+b;
-      best=max(best,ans);
-       if(value==root->val){
-        return 1+max(a,b);
+      int a=d(root->left);
+      int b=d(root->right);
+      int ans1=0;
+      int ans2=0;
+      if(  root->left!=NULL && root->val==root->left->val){
+             ans1=1+a;
       }
-     return 0;
+       if(  root->right!=NULL && root->val==root->right->val){
+            ans2=1+b;
+      }
+      int ans=ans1+ans2;
+      best=max(best,ans);
+      return max(ans1,ans2);
 
    }
     int longestUnivaluePath(TreeNode* root) {
-        int x= d(root,1001);
+        int x= d(root);
         return best;
     }
 };
