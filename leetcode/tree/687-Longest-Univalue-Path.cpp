@@ -20,7 +20,7 @@ public:
       int b=d(root->right,root->val);
       int ans=a+b;
       best=max(best,ans);
-      if(value==root->val){
+       if(value==root->val){
         return 1+max(a,b);
       }
      return 0;
